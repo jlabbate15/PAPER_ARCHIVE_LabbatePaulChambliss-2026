@@ -1,0 +1,336 @@
+diff --git a/desc/compute/_trapped_resonance.py b/desc/compute/_trapped_resonance.py
+index d04b367f0..4d1602889 100644
+--- a/desc/compute/_trapped_resonance.py
++++ b/desc/compute/_trapped_resonance.py
+@@ -46,6 +46,52 @@ def _masked_sum(x, mask, axis=None):
+     return jnp.sum(jnp.where(mask, x, jnp.zeros_like(x)), axis=axis)
+
+
++def _shift_rho(x, n):
++    """Shift ``x`` along the leading (rho) axis: ``result[i] = x[i - n]``.
++
++    Vacated entries at the boundary are zero-padded.
++    """
++    if n > 0:
++        pad = jnp.zeros((n,) + x.shape[1:], dtype=x.dtype)
++        return jnp.concatenate([pad, x[:-n]], axis=0)
++    pad = jnp.zeros((-n,) + x.shape[1:], dtype=x.dtype)
++    return jnp.concatenate([x[-n:], pad], axis=0)
++
++
++def _hermite_crossing(Omega_lo, Omega_hi, m_lo, m_hi, rho_res, res_broad, t0):
++    """Newton-refine where a cubic Hermite interpolant of Omega crosses res.
++
++    ``Omega_lo``, ``Omega_hi`` are the interpolant's values at the interval's
++    lower/upper endpoint (t=0, t=1); ``m_lo``, ``m_hi`` are Catmull-Rom
++    tangent estimates (in units of Omega per unit rho) at those endpoints,
++    from a 4-point stencil. Returns t in [0, 1] such that H(t) ≈ res_broad,
++    refined from the linear estimate ``t0`` by a fixed number of Newton steps.
++    """
++    Omega_lo = Omega_lo[..., None]
++    Omega_hi = Omega_hi[..., None]
++    d_lo = (m_lo * rho_res)[..., None]
++    d_hi = (m_hi * rho_res)[..., None]
++
++    def H(t):
++        h00 = 2 * t**3 - 3 * t**2 + 1
++        h10 = t**3 - 2 * t**2 + t
++        h01 = -2 * t**3 + 3 * t**2
++        h11 = t**3 - t**2
++        return h00 * Omega_lo + h10 * d_lo + h01 * Omega_hi + h11 * d_hi
++
++    def dH(t):
++        dh00 = 6 * t**2 - 6 * t
++        dh10 = 3 * t**2 - 4 * t + 1
++        dh01 = -6 * t**2 + 6 * t
++        dh11 = 3 * t**2 - 2 * t
++        return dh00 * Omega_lo + dh10 * d_lo + dh01 * Omega_hi + dh11 * d_hi
++
++    t = t0
++    for _ in range(4):
++        t = jnp.clip(t - safediv(H(t) - res_broad, dH(t), fill=0.0), 0.0, 1.0)
++    return t
++
++
+ def _build_eta_grid(eq, rhos, alpha_per_rho, zeta, iotas, params):
+     """Build a DESC grid with per-rho alpha values derived from uniform eta."""
+     from desc.equilibrium.coords import map_coordinates
+@@ -543,16 +589,92 @@ def _resonance_physics(
+             ((Omega_next_lin >= res_broad) & (res_broad >= Omega_broad_safe))
+             | ((Omega_next_lin <= res_broad) & (res_broad <= Omega_broad_safe))
+         )
+-        w_next = safediv(
+-            Omega_next_lin - res_broad, Omega_next_lin - Omega_broad_safe, fill=0.0
+-        )
+         between_prev = valid_prev_lin & (
+             ((Omega_prev_lin >= res_broad) & (res_broad >= Omega_broad_safe))
+             | ((Omega_prev_lin <= res_broad) & (res_broad <= Omega_broad_safe))
+         )
+-        w_prev = safediv(
+-            Omega_prev_lin - res_broad, Omega_prev_lin - Omega_broad_safe, fill=0.0
++
++        # Linear (2-point secant) fractional crossing location, used both as
++        # the fallback where a 4-point stencil isn't available, and as the
++        # Newton initial guess where it is. Fill values are chosen so that a
++        # degenerate (flat) interval gives the same zero weight as the
++        # original linear-only scheme.
++        t_next_lin = safediv(
++            res_broad - Omega_broad_safe, Omega_next_lin - Omega_broad_safe, fill=1.0
++        )
++        t_prev_lin = safediv(
++            res_broad - Omega_prev_lin, Omega_broad_safe - Omega_prev_lin, fill=0.0
++        )
++
++        # 4-point stencil (Catmull-Rom cubic Hermite) refinement of the
++        # crossing location, smoothing over local curvature that a 2-point
++        # secant can't see. This only changes the interpolated *location* of
++        # an already-detected crossing (`between_next`/`between_prev` above
++        # are unchanged); it requires 4 consecutive valid points and falls
++        # back to the linear estimate elsewhere, including whenever
++        # num_rho < 4.
++        Omega_m1 = _shift_rho(Omega_safe_lin, 1)
++        Omega_p1 = _shift_rho(Omega_safe_lin, -1)
++        Omega_m2 = _shift_rho(Omega_safe_lin, 2)
++        Omega_p2 = _shift_rho(Omega_safe_lin, -2)
++        valid_m1 = _shift_rho(valid_prime, 1)
++        valid_p1 = _shift_rho(valid_prime, -1)
++        valid_m2 = _shift_rho(valid_prime, 2)
++        valid_p2 = _shift_rho(valid_prime, -2)
++
++        n_rho = Omega.shape[0]
++        idx = jnp.arange(n_rho)[:, None, None]
++        has_stencil_next = (
++            (idx >= 1)
++            & (idx <= n_rho - 3)
++            & valid_m1
++            & valid_prime
++            & valid_p1
++            & valid_p2
++        )[..., None]
++        has_stencil_prev = (
++            (idx >= 2)
++            & (idx <= n_rho - 2)
++            & valid_m2
++            & valid_m1
++            & valid_prime
++            & valid_p1
++        )[..., None]
++
++        m_next_lo = safediv(Omega_p1 - Omega_m1, 2 * rho_res)  # tangent at i
++        m_next_hi = safediv(Omega_p2 - Omega_safe_lin, 2 * rho_res)  # tangent at i+1
++        m_prev_lo = safediv(Omega_safe_lin - Omega_m2, 2 * rho_res)  # tangent at i-1
++        m_prev_hi = m_next_lo  # tangent at i, reused from the "next" stencil
++
++        t_next = jnp.where(
++            has_stencil_next,
++            _hermite_crossing(
++                Omega_safe_lin,
++                Omega_p1,
++                m_next_lo,
++                m_next_hi,
++                rho_res,
++                res_broad,
++                t_next_lin,
++            ),
++            t_next_lin,
++        )
++        t_prev = jnp.where(
++            has_stencil_prev,
++            _hermite_crossing(
++                Omega_m1,
++                Omega_safe_lin,
++                m_prev_lo,
++                m_prev_hi,
++                rho_res,
++                res_broad,
++                t_prev_lin,
++            ),
++            t_prev_lin,
+         )
++        w_next = 1.0 - jnp.clip(t_next, 0.0, 1.0)
++        w_prev = jnp.clip(t_prev, 0.0, 1.0)
++
+         res_weight = jnp.where(
+             between_next, w_next, jnp.where(between_prev, w_prev, 0.0)
+         )
+diff --git a/desc/objectives/__init__.py b/desc/objectives/__init__.py
+index 33f411dc3..d2b7c2924 100644
+--- a/desc/objectives/__init__.py
++++ b/desc/objectives/__init__.py
+@@ -53,6 +53,7 @@ from ._omnigenity import (
+     QuasisymmetryBoozer,
+     QuasisymmetryTripleProduct,
+     QuasisymmetryTwoTerm,
++    QuasisymmetryTwoTermNormalized,
+ )
+ from ._power_balance import FusionPower, HeatingPowerISS04
+ from ._profiles import Pressure, RotationalTransform, Shear, ToroidalCurrent
+diff --git a/desc/objectives/_omnigenity.py b/desc/objectives/_omnigenity.py
+index e15cd4157..0894474db 100644
+--- a/desc/objectives/_omnigenity.py
++++ b/desc/objectives/_omnigenity.py
+@@ -373,6 +373,164 @@ class QuasisymmetryTwoTerm(_Objective):
+             )
+
+
++class QuasisymmetryTwoTermNormalized(_Objective):
++    """Quasi-symmetry two-term error normalized by psi_r (= dPsi/drho ∝ rho).
++
++    Returns f_C / psi_r at each grid node, removing the psi_r ∝ rho factor
++    that is built into f_C and that causes QuasisymmetryTwoTerm to preferentially
++    penalize outer flux surfaces.  The result has units T^2/m^2 and treats all
++    flux surfaces equally.
++
++    Parameters
++    ----------
++    eq : Equilibrium
++        Equilibrium that will be optimized to satisfy the Objective.
++    grid : Grid, optional
++        Collocation grid containing the nodes to evaluate at.
++        Defaults to ``LinearGrid(M=eq.M_grid, N=eq.N_grid)``.
++    helicity : tuple, optional
++        Type of quasi-symmetry (M, N).
++
++    """
++
++    __doc__ = __doc__.rstrip() + collect_docs(
++        target_default="``target=0``.", bounds_default="``target=0``."
++    )
++
++    _coordinates = "rtz"
++    _units = "(T^2/m^2)"
++    _print_value_fmt = "Quasi-symmetry two-term normalized error: "
++
++    def __init__(
++        self,
++        eq,
++        target=None,
++        bounds=None,
++        weight=1,
++        normalize=True,
++        normalize_target=True,
++        loss_function=None,
++        deriv_mode="auto",
++        grid=None,
++        helicity=(1, 0),
++        name="QS two-term normalized",
++        jac_chunk_size=None,
++    ):
++        if target is None and bounds is None:
++            target = 0
++        self._grid = grid
++        self.helicity = helicity
++        super().__init__(
++            things=eq,
++            target=target,
++            bounds=bounds,
++            weight=weight,
++            normalize=normalize,
++            normalize_target=normalize_target,
++            loss_function=loss_function,
++            deriv_mode=deriv_mode,
++            name=name,
++            jac_chunk_size=jac_chunk_size,
++        )
++
++        self._print_value_fmt = (
++            "Quasi-symmetry ({},{}) two-term normalized error: ".format(
++                self.helicity[0], self.helicity[1]
++            )
++        )
++
++    def build(self, use_jit=True, verbose=1):
++        """Build constant arrays."""
++        eq = self.things[0]
++        if self._grid is None:
++            grid = LinearGrid(M=eq.M_grid, N=eq.N_grid, NFP=eq.NFP, sym=eq.sym)
++        else:
++            grid = self._grid
++
++        warnif(
++            (grid.num_theta * (1 + eq.sym)) < 2 * eq.M,
++            RuntimeWarning,
++            "QuasisymmetryTwoTermNormalized objective grid requires poloidal "
++            "resolution for surface averages",
++        )
++        warnif(
++            grid.num_zeta < 2 * eq.N,
++            RuntimeWarning,
++            "QuasisymmetryTwoTermNormalized objective grid requires toroidal "
++            "resolution for surface averages",
++        )
++
++        self._dim_f = grid.num_nodes
++        self._data_keys = ["f_C", "psi_r"]
++
++        timer = Timer()
++        if verbose > 0:
++            print("Precomputing transforms")
++        timer.start("Precomputing transforms")
++
++        profiles = get_profiles(self._data_keys, obj=eq, grid=grid)
++        transforms = get_transforms(self._data_keys, obj=eq, grid=grid)
++        self._constants = {
++            "transforms": transforms,
++            "profiles": profiles,
++            "helicity": self.helicity,
++        }
++
++        timer.stop("Precomputing transforms")
++        if verbose > 1:
++            timer.disp("Precomputing transforms")
++
++        if self._normalize:
++            scales = compute_scaling_factors(eq)
++            # f_C has units T^3, psi_r has units T*m^2 (Wb), so f_C/psi_r ~ T^2/m^2
++            self._normalization = scales["B"] ** 2 / scales["a"] ** 2
++
++        super().build(use_jit=use_jit, verbose=verbose)
++
++    def compute(self, params, constants=None):
++        """Compute psi_r-normalized quasi-symmetry two-term errors.
++
++        Returns
++        -------
++        f : ndarray
++            f_C / psi_r at each node (T^2/m^2).
++
++        """
++        if constants is None:
++            constants = self.constants
++        data = compute_fun(
++            "desc.equilibrium.equilibrium.Equilibrium",
++            self._data_keys,
++            params=params,
++            transforms=constants["transforms"],
++            profiles=constants["profiles"],
++            helicity=constants["helicity"],
++        )
++        return data["f_C"] / data["psi_r"]
++
++    @property
++    def helicity(self):
++        """tuple: Type of quasi-symmetry (M, N)."""
++        return self._helicity
++
++    @helicity.setter
++    def helicity(self, helicity):
++        assert (
++            (len(helicity) == 2)
++            and (int(helicity[0]) == helicity[0])
++            and (int(helicity[1]) == helicity[1])
++        )
++        if hasattr(self, "_helicity") and self._helicity != helicity:
++            self._built = False
++        self._helicity = helicity
++        if hasattr(self, "_print_value_fmt"):
++            self._print_value_fmt = (
++                "Quasi-symmetry ({},{}) two-term normalized error: ".format(
++                    self.helicity[0], self.helicity[1]
++                )
++            )
++
++
+ class QuasisymmetryTripleProduct(_Objective):
+     """Quasi-symmetry triple product error.
+
