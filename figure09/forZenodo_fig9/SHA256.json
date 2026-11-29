@@ -1,6 +1,6 @@
 {
-  "GENERATION_LOG.md": "d7e1e127c2f6823b197f1eddbecc92099b51dca24019146249394f99311a6fb7",
-  "README.md": "af4ada05696154dab32f24cd4724101307e3279a9fb0534481d73b594c6c8279",
+  "GENERATION_LOG.md": "7aba3f30ecd886344d4e20cb42d763dc43c2bf5f611e4061ea3d28c4cfc5be25",
+  "README.md": "ddb47186a418511c19afb695dd2db95d5a70eb0171c16dbe81f14114fb238cbe",
   "bundle_support.py": "c254316b9bc25b8f317738ffa60c35f0352d6837cfe26417a5f415b34f769ee3",
   "check_broad_section_geometry.py": "ad7f0f913ffa2a951e50c107e10cbf00753215d6651325804c1fe1e53d9c6306",
   "compute_qa_simple_section.py": "7d77ffc4bcf8309a3aecadf82f28fba8e0f4ab2b82c4ef8f5f61057c11141252",
@@ -31,6 +31,8 @@
   "qa_stronger_chaos/broad_section_geometry.json": "dd292d7d6f69f82d29e327c85091851a28703af872e9d86bb0edbba841082a2b",
   "qi_compose_convection_row.py": "d6e6447b4bff51b21445e598aa867cf0d930c1b80e845063608e2f4fe8f3a44c",
   "qi_upstream/qi_animate_convective.ipynb": "cbbecd49c58d4126a33ace5517c1a507cc96fb8801b5e4e1c9011646ce33b341",
+  "qi_upstream/qi_compute_jpar_desc.py": "ca52d7d70e788335ced6df65c17c996fe20a35148a66e04feac636a4fd36cc11",
+  "qi_upstream/qi_export_fig9_contour_paths.py": "badba94ff62f38c4a18e42bf62014ce857c1bf9168802cdc51b4ba9da0be3956",
   "qi_upstream/qi_full_data_convQI_Bc624.npz": "2660fd758286c4ad6945fb496f1eaa3e25b35c8918178cd1f2b5450760c9efab",
   "qi_upstream/qi_plot_trajectory_QIconv.py": "0904290d24c0574d52676cc8f601f70c985634170be5bf18e759c5cce5d93ca5",
   "qi_upstream/qi_traj_booz_convective_s02_eta0.txt": "833617b3e2efbb0baf3b4a59da92ea315ae417b0fb79eec8a442bd49b2734545",

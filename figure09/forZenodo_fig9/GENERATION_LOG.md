@@ -203,7 +203,28 @@ The archived copy of that output is `inputs/qi_convection_threepanel.pdf` (SHA-2
 - The launch star (η, s) = (0, 0.2), with J = 8.1345.
 - The mirror branch `plus_chiminus`.
 
-**Origin.** These are contours of a J∥ grid at Bcrit = 6.24 T, computed with DESC on the QI equilibrium in a separate session on 2026-10-12 (archive id `20261012_fig9_jpar_poincare_overlay`). The contour paths were extracted from that grid and archived on 2026-11-23. The DESC computation, its J∥ grid and the equilibrium are derived from the QI configuration, so they are not distributed. Only the plotted polylines are.
+**Origin.** Two scripts, both in `qi_upstream/`, run in a separate session on 2026-10-12 (archive id `20261012_fig9_jpar_poincare_overlay`):
+
+1. `qi_compute_jpar_desc.py CASE_DIR EQ_H5` (archived from `compute_jpar_desc_v2.py`) computes the J∥ grid with DESC.
+   - It evaluates J = ∫ √(1 − B/Bcrit) dl, in metres, with DESC `Bounce2D`, on 96 × 96 field lines (ρ, α) at Bcrit = 6.24 T.
+   - It maps every bounce point to FIRM3D Boozer coordinates (s, η), using the DESC Boozer transform and the QI `boozmn.nc`.
+   - It sorts the points into four sheets, by the sign of dB/dl along the field line and the sign of dB/dχ at fixed η.
+   - It interpolates each sheet onto s = `linspace(0.005, 0.995, 96)` × 512 values of η.
+   - Output: `CASE_DIR/jpar_desc_sheets.npz`. The launch point lies on the `plus_chiminus` sheet, recorded as `star_sheet`.
+
+   For the QI row, `CASE_DIR` was `conv_june`. It held:
+   - `poincare_data.npz`: a QI trapped map at Bcrit = 6.24 T with 339 × 3001 returns. This is not the Poincaré set plotted in the figure. It supplies only Bcrit, the helicities, and the sheet and diagnostic checks; the J∥ grid does not depend on it.
+   - `traj_init.npz`: the launch point.
+   - The QI `boozmn.nc`.
+
+   `EQ_H5` was the DESC file of the same QI equilibrium.
+2. `qi_export_fig9_contour_paths.py ARCHIVE_DIR` (archived from `export_fig9_curves.py`) extracts the contours.
+   - It reads `J_grid_<star_sheet>` and draws 14 evenly spaced levels between the grid's minimum and maximum (`linspace(min, max, 16)[1:-1]`), plus the level through the launch point.
+   - It writes the polylines with Matplotlib's contour routine.
+
+**Check.** On 2026-11-29, the export script was run on the archived `plus_chiminus` grid. It reproduced the content of `inputs/qi_fig9_contour_paths.json` exactly; the files differ only by a trailing newline. The DESC script was not rerun.
+
+**Not distributed.** The equilibrium files, `poincare_data.npz`, `traj_init.npz` and `jpar_desc_sheets.npz` are derived from the QI configuration. The archived scripts differ from the originals only in their documentation, a command-line argument replacing a hard-coded local path, the output file names, and one change to the saved data: `jpar_desc_sheets.npz` no longer stores the equilibrium's file path. None of these changes affect the computed values. Each script's header lists its changes.
 
 ### B.5 Compose: `qi_compose_convection_row.py`
 

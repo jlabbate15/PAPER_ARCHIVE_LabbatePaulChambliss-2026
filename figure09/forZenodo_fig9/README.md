@@ -50,6 +50,8 @@ The figures use Times New Roman when it is installed. Otherwise they fall back t
 
 `qi_compose_convection_row.py` takes the archived three-panel QI figure (`inputs/qi_convection_threepanel.pdf`). It overlays the archived constant-J contour lines (`inputs/qi_fig9_contour_paths.json`) on the Poincaré panel and redraws the launch star on top. The orbit panels are not re-plotted.
 
+The contour lines come from a J∥ grid computed with DESC (`qi_upstream/qi_compute_jpar_desc.py`) and extracted with `qi_upstream/qi_export_fig9_contour_paths.py`. Both scripts need the QI equilibrium, which is not distributed.
+
 `inputs/qi_convection_threepanel.pdf` itself was made by `qi_upstream/qi_animate_convective.ipynb` from two FIRM3D outputs:
 
 - `qi_upstream/qi_full_data_convQI_Bc624.npz`: the Poincaré map.
@@ -93,7 +95,7 @@ python make_figure9_rows.py --data-dir regenerated
 | `qa_full_region/` | QA Poincaré section used in the figure. |
 | `qa_Bcrit_5.040/` | QA J∥ grid (0.24 ≤ s ≤ 0.75, 48 × 128). |
 | `qa_stronger_chaos/broad_section_geometry.json` | Result of QA stage 4. |
-| `qi_upstream/` | QI FIRM3D run files, their output data, and the plotting notebook. |
+| `qi_upstream/` | QI FIRM3D run files, their output data, the plotting notebook, and the two scripts behind the QI contours: `qi_compute_jpar_desc.py` (DESC J∥ grid) and `qi_export_fig9_contour_paths.py` (contour lines). |
 | `reference_outputs/` | The two PDFs as used in the revised manuscript. |
 | `GENERATION_LOG.md` | Full provenance log. |
 | `SHA256.json` | Checksums of all archived files. |
