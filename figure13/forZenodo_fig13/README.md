@@ -208,8 +208,13 @@ For the QI figures, only the step from data to figure can be repeated (`make_fig
 | Step | Environment | Versions |
 |---|---|---|
 | FIRM3D runs | conda `firm3d_revisions`, Perlmutter CPU, `module load cray-hdf5 cray-netcdf` | FIRM3D master at commit `ae063c1dab483e6794a2f7da1f8b1026fff002e4` (2026-10-31), https://github.com/ColumbiaStellaratorTheory/firm3d, unmodified for these runs; Python 3.13.18, numpy 2.2.6, scipy 1.15.3, mpi4py 4.1.2 |
-| Δ_res worker | conda `firm3d_revisions` | DESC_TrappedRes `4b77719` + `_trapped_resonanceDmod.py`, JAX 0.6.2 (CPU) |
-| Γ_c, notebooks, figures | conda `desc-env` | DESC `4f0ec67` + `_fast_ion_GammaCmod.py`, Python 3.12.12, numpy 2.2.6, matplotlib 3.10.8, JAX 0.7.2 (CPU) |
+| Δ_res worker | conda `firm3d_revisions` | DESC_TrappedRes (fork https://github.com/jlabbate15/DESC_TrappedRes), branch `ejp-merge-master`, commit `4b77719dfa44ef26df29ba80b9c620ecb19faaf4` (2026-07-06) + `_trapped_resonanceDmod.py`, JAX 0.6.2 (CPU) |
+| Γ_c, notebooks, figures | conda `desc-env` | DESC (https://github.com/PlasmaControl/DESC), branch `master`, commit `4f0ec67826c4f75f2d9b96e3ca57d7ed584f8847` (2026-11-20) + `_fast_ion_GammaCmod.py`, Python 3.12.12, numpy 2.2.6, matplotlib 3.10.8, JAX 0.7.2 (CPU) |
+
+The environment names are the ones used for the original runs; build your own with the versions
+listed. Any DESC installed in your environment is not used for these steps: `gamma_c.py` and
+`compute_delta_res_Bcrit.py` put `DESC_PATH` and `DESC_PIN` at the front of `sys.path`, so DESC is
+imported from the checkouts set up in steps 1–2.
 
 All FIRM3D runs for these three figures used the same FIRM3D build.
 
