@@ -1,0 +1,9 @@
+Initializing particle 0 of 1000
+Initializing particle 1 of 1000
+Initializing particle 2 of 1000
+Initializing particle 3 of 1000
+Initializing particle 4 of 1000
+Initializing particle 5 of 1000
+Initializing particle 6 of 1000
+Bcrit=5.0178, lost=0/1000, loss_fraction=0.000000
+Total time for tracing and classifying particles: 303.44 seconds

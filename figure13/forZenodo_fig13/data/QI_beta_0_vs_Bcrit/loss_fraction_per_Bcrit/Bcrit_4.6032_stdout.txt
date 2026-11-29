@@ -1,0 +1,4 @@
+Initializing particle 0 of 1000
+Failed to initialize particle 0 for Bcrit=4.6032 after 100 tries. Skipping this Bcrit.
+Bcrit=4.6032 skipped because one or more ranks failed particle initialization within 100 tries.
+Total time for tracing and classifying particles: 418.00 seconds

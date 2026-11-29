@@ -1,0 +1,27 @@
+\begin{table}[h]
+\centering
+\caption{Alpha-particle loss fractions (\%) at $t = 0.1$~s for $N = 10^5$ fusion-born alphas (identical initial conditions in every run), as the field-interpolation grid and the guiding-center tolerance are varied. The settings used in the manuscript are in bold. The last two rows give the binomial Monte Carlo sampling uncertainty $\sqrt{f(1-f)/N}$ and the largest change from the bold row.}
+\label{tab:convergence}
+\begin{tabular}{cc cc cc}
+\toprule
+ & & \multicolumn{2}{c}{with $\Delta_\mathrm{res}$} & \multicolumn{2}{c}{without $\Delta_\mathrm{res}$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Grid & Tolerance & collisionless & collisional & collisionless & collisional \\
+\midrule
+$32^3$ & $10^{-7}$ & 0.54 & 0.88 & 2.02 & 5.94 \\
+$32^3$ & $10^{-8}$ & 0.56 & 0.90 & 1.95 & 6.00 \\
+$32^3$ & $10^{-9}$ & 0.52 & 0.97 & 1.93 & 6.11 \\
+\addlinespace
+$48^3$ & $10^{-7}$ & 0.55 & 0.89 & 2.02 & 6.07 \\
+{\boldmath\textbf{$48^3$}} & {\boldmath\textbf{$10^{-8}$}} & {\boldmath\textbf{0.56}} & {\boldmath\textbf{0.94}} & {\boldmath\textbf{2.00}} & {\boldmath\textbf{5.96}} \\
+$48^3$ & $10^{-9}$ & 0.55 & 0.85 & 1.98 & 5.87 \\
+\addlinespace
+$64^3$ & $10^{-7}$ & 0.56 & 0.88 & 2.01 & 6.13 \\
+$64^3$ & $10^{-8}$ & 0.56 & 0.90 & 2.01 & 6.05 \\
+$64^3$ & $10^{-9}$ & 0.55 & 0.86 & 1.98 & 6.01 \\
+\midrule
+\multicolumn{2}{l}{MC uncertainty ($1\sigma$)} & $\pm$0.02 & $\pm$0.03 & $\pm$0.04 & $\pm$0.07 \\
+\multicolumn{2}{l}{Max.\ $|$change$|$} & 0.04 & 0.09 & 0.08 & 0.17 \\
+\bottomrule
+\end{tabular}
+\end{table}

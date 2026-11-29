@@ -1,0 +1,46 @@
+diff --git a/src/firm3d/trajectory_helpers/poincare.py b/src/firm3d/trajectory_helpers/poincare.py
+index 88f8e2be..51556820 100644
+--- a/src/firm3d/trajectory_helpers/poincare.py
++++ b/src/firm3d/trajectory_helpers/poincare.py
+@@ -1074,6 +1074,7 @@ class TrappedPoincare:
+         if not hasattr(self, "s_init") or not hasattr(self, "etas_init"):
+             etas = np.linspace(0, 2 * np.pi, self.neta_poinc, endpoint=False)
+             s = np.linspace(0, 1.0, self.ns_poinc + 1, endpoint=False)[1::]
++            # s = np.linspace(0.05, 0.15, self.ns_poinc + 1, endpoint=False)[1::]
+             etas2d, s2d = np.meshgrid(etas, s)
+             etas2d = etas2d.flatten()
+             s2d = s2d.flatten()
+@@ -1198,6 +1199,7 @@ class TrappedPoincare:
+         filename="trapped_poincare.pdf",
+         convergence_test_indicies=None,
+         DA_max=None,
++        save_points=False,
+     ):
+         r"""
+         Plot the trapped Poincare map and save to a file. It is recommended to only
+@@ -1266,6 +1268,9 @@ class TrappedPoincare:
+         ax.set_ylabel(r"$s$")
+         ax.set_xlim([0, 2 * np.pi])
+         ax.set_ylim([0, 1])
++        if save_points:
++            np.save(filename[:-4] + "_etas.npy", self.etas_all)
++            np.save(filename[:-4] + "_s.npy", self.s_all)
+         for i in range(len(self.etas_all)):
+             if self.DA_poinc:
+                 ax.scatter(
+@@ -1275,6 +1280,7 @@ class TrappedPoincare:
+                     s=0.5,
+                     c=cmap_object(DA_norm_all[i]),
+                     edgecolors="none",
++                    rasterized=True,
+                 )
+             else:
+                 ax.scatter(
+@@ -1283,6 +1289,7 @@ class TrappedPoincare:
+                     marker="o",
+                     s=0.5,
+                     edgecolors="none",
++                    rasterized=True,
+                 )
+         if self.DA_poinc:
+             # make colorbar for DA values

@@ -1,0 +1,9 @@
+/pscratch/sd/j/jlabbate/codes/firm3d_revisions/firm3d/src/firm3d/field/boozermagneticfield.py:3413: RuntimeWarning: Prescribed field_type is inconsistent with enforce_vacuum. Proceeding with field_type=vac.
+  bsf = BoozerSplineField(
+/pscratch/sd/j/jlabbate/codes/firm3d_revisions/firm3d/src/firm3d/field/boozermagneticfield.py:3413: RuntimeWarning: Prescribed field_type is inconsistent with no_K. Proceeding with field_type=vac.
+  bsf = BoozerSplineField(
+field_type='vac' nfp=2 psi0=-12.4431
+catapult table: 18.0 s
+collisionless: 1856.9 s, lost 1975/100000 = 1.9750%
+collisional: 1034.0 s, lost 6009/100000 = 6.0090%, energy lost 2.9402%, <E/E0> confined 0.0080
+[check] unique initial positions: 100000/100000

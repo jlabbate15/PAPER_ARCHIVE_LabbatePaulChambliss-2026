@@ -1,0 +1,2 @@
+# Bcrit loss_count loss_fraction
+6.37333286e+00 1.09000000e+02 1.09000000e-01

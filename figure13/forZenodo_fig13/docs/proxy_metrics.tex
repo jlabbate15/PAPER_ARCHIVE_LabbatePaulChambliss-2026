@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\Bc}{B_\mathrm{crit}}
+\newcommand{\dres}{\delta_\mathrm{res}}
+\newcommand{\Dres}{\Delta_\mathrm{res}}
+\newcommand{\gc}{\gamma_c^{*}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+\title{Comparing $\Gamma_c$ and $\Dres$ at fixed $\Bc$:\\ pitch-local and $v\tau_b$-weighted metrics}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Purpose}
+
+We compare the energetic-particle (EP) loss fraction from FIRM3D, traced at a single
+critical field $\Bc$, with two proxies: the $\Gamma_c$ metric and the trapped-resonance metric
+$\Dres$. Both proxies are defined as integrals over the inverse pitch $\lambda^{-1}$, and the
+loss fraction is a function of a single $\lambda^{-1} = \Bc$, so both proxies have to be
+reduced to one value of $\lambda^{-1}$.
+This note defines the two consistent ways we do this:
+\begin{itemize}
+  \item \textbf{Option A, pitch-local (unitless).} Only the local ``badness'' of an orbit at
+        $\lambda^{-1}=\Bc$: $\langle\gc{}^2\rangle$ for $\Gamma_c$ and $\dres$ for $\Dres$.
+        There is no phase-space weight and no pitch integral.
+  \item \textbf{Option B, $v\tau_b$-weighted (units T$^{-1}$).} The integrand of each
+        proxy's phase-space average with respect to $\lambda^{-1}$, evaluated at
+        $\lambda^{-1}=\Bc$: $\partial\Gamma_c/\partial\lambda^{-1}$ and
+        $\partial\Dres/\partial\lambda^{-1}$.
+\end{itemize}
+In both options the result is then summed over the flux surfaces $\rho$ before it is
+plotted against $\Bc$ (or against $\beta$ at fixed $\Bc$).
+
+\section{Common structure of the two proxies}
+
+We label the inverse pitch by $\Bc\equiv\lambda^{-1}$ (in tesla), the variable on which the loss fraction is evaluated. With $d^3v \propto \sum_\sigma\int dv\,v^2\int d\lambda\,B/\sqrt{1-\lambda B}$,
+a flux-surface average of a velocity-space average turns the integral along the field line
+into a bounce integral. This gives the bounce-time weight
+\begin{equation}
+  v\tau_b(\rho,\alpha,\Bc,w) = 2\int_{\ell_1}^{\ell_2}\frac{d\ell}{\sqrt{1-B/\Bc}}
+  \qquad[\mathrm{m}],
+\end{equation}
+for the well $w$ on field line $\alpha$, between the bounce points $\ell_{1,2}$.
+Changing variable from $\lambda$ to $\Bc$ uses $d\lambda = -d\Bc/\Bc^2$. Both proxies then take the form
+\begin{equation}
+  \mathcal{P}(\rho) = \int_{B_\mathrm{min}}^{B_\mathrm{max}} d\Bc\;
+  \underbrace{\frac{1}{\Bc^2}\,
+  \frac{\displaystyle\sum_{w}\int d\alpha\; v\tau_b\; f(\rho,\alpha,\Bc,w)}
+       {\mathcal{N}(\rho)}}_{\partial\mathcal{P}/\partial\Bc}\,,
+  \label{eq:common}
+\end{equation}
+where $f$ is the local measure of how bad the orbit is and $\mathcal{N}$ is a normalization
+proportional to the flux-surface volume element $\int d\alpha\int d\ell/B$.
+The two proxies differ only in $f$ and in the constant in $\mathcal{N}$:
+
+\paragraph{$\Gamma_c$.} Following Nemov et al.\ and Velasco et al.\ (eqs.~16 and~18 there),
+and as implemented in DESC (\code{desc/compute/_fast_ion.py}),
+\begin{equation}
+  \Gamma_c(\rho) = \frac{1}{V_\psi\,(T/N_\mathrm{FP})\,\sqrt{2}}
+  \int_{B_\mathrm{min}}^{B_\mathrm{max}} d\Bc\;\frac{1}{\Bc^2}
+  \Big\langle\sum_w v\tau_b\,\Big(\frac{\pi}{2}\gc\Big)^2\Big\rangle_\alpha ,
+  \qquad
+  \gc = \frac{2}{\pi}\arctan\!\left(\frac{\overline{v_r}}{\overline{v_\theta}}\right),
+\end{equation}
+where $\overline{v_r}$ and $\overline{v_\theta}$ are the bounce-averaged radial and poloidal
+drifts, $V_\psi = dV/d\psi$, and $T$ is the number of field-period transits followed along
+each field line. So $f=(\pi\gc/2)^2$.
+
+\paragraph{$\Dres$.} From the $\Dres$ paper (eqs.~3.8--3.11),
+\begin{equation}
+  \Dres(s) = \frac{\sum_w\int_0^{2\pi}d\alpha\int_{B_\mathrm{max}^{-1}}^{B_\mathrm{min}^{-1}}d\lambda\;
+  v\tau_b\,\dres(s,\lambda,w)}{2\int_0^{2\pi}d\alpha\int_0^L d\ell/B},
+  \label{eq:Dres}
+\end{equation}
+with $L$ one toroidal transit. So $f=\dres$, which is defined in Sec.~\ref{sec:dres}.
+
+\subsection{The pitch-local resonance measure $\dres$}\label{sec:dres}
+For each surface $\rho$ and each $\Bc$, \code{TrappedResonance} computes the following.
+\begin{enumerate}
+  \item The normalized precession $\Omega(\rho,\Bc) = \langle\dot\eta\rangle_\eta / \langle\omega_b\rangle_\eta$:
+        the bounce-averaged binormal drift per bounce, averaged over $N_\eta$ field lines.
+        Here $\omega_b = 2\pi/\tau_b$, and $\eta=\alpha$ for $(M,N)=(0,1)$.
+        A $(\rho,\Bc)$ point is kept only if the orbit is trapped on \emph{all} $N_\eta$ field lines.
+  \item The resonance condition $\Omega = p/q$ (integers $p$, $q$). With $p_\mathrm{max}=0$ and
+        $q=1,\dots,5$, every resonance is $\Omega=0$, the surface where the precession
+        reverses; the different $q$ are harmonics of it.
+  \item The resonance weight $w_\mathrm{res}(\rho,\Bc,q)$, which selects the surfaces that
+        bracket the crossing $\Omega=0$.
+        With \emph{linear} weighting, these two surfaces get linear-interpolation weights
+        that sum to 1.
+        With \emph{bump} weighting, the weight is a normalized bump of half-width
+        $\Delta\Omega$ in $\Omega$, multiplied by $\rho_\mathrm{res}\,|d\Omega/d\rho|$ so that it is unitless.
+  \item The island width from the $q$-th Fourier harmonic $f_q$ (in $\eta$) of the radial step
+        per bounce, $\dot s\,\tau_b$:
+        \begin{equation}
+          \Delta s_q = 4\sqrt{\frac{|f_q|}{\pi\,q\,|\Omega'(s)|}} .
+        \end{equation}
+\end{enumerate}
+The pitch-local measure is
+\begin{equation}
+  \boxed{\;\dres(\rho,\Bc) = \sum_q w_\mathrm{res}(\rho,\Bc,q)\,\Delta s_q^4\;}
+  \qquad[\text{unitless}].
+\end{equation}
+Because it is built from field-line averages and from a Fourier transform in $\eta$, $\dres$ has
+\emph{no} $\alpha$ index. It is zero wherever $\Omega$ does not cross zero.
+
+\section{Option A: pitch-local metrics (unitless)}
+
+Option A removes the phase-space measure $v\tau_b/\Bc^2$ and the pitch integral from
+Eq.~\eqref{eq:common}, and keeps only $f$, averaged in the same way for both proxies.
+
+\paragraph{$\Dres$ side.}
+\begin{equation}
+  \mathcal{A}_\Delta(\Bc) = \sum_\rho \dres(\rho,\Bc)
+  = \sum_{\rho,q} w_\mathrm{res}\,\Delta s_q^4 .
+\end{equation}
+
+\paragraph{$\Gamma_c$ side.} Since $\dres$ is a field-line-averaged quantity, $\gc{}^2$ is
+averaged over field lines and wells. Only wells that exist at this pitch are included, so that
+empty well slots do not dilute the average:
+\begin{equation}
+  \langle\gc{}^2\rangle(\rho,\Bc) =
+  \frac{1}{N_\mathrm{valid}}\sum_{(\alpha,w)\,\in\,\mathrm{valid}} \gc{}^2(\rho,\alpha,\Bc,w),
+  \qquad
+  \mathrm{valid}:\ \zeta_1<\zeta_2 ,
+\end{equation}
+where $\zeta_{1,2}$ are the bounce points. DESC pads missing wells with $\zeta_1=\zeta_2=0$.
+If $N_\mathrm{valid}=0$ (that is, $\Bc\notin[\min|B|,\max|B|]$ on that surface), the result is
+$0$, just as $\dres=0$ when there is no resonance. Then
+\begin{equation}
+  \mathcal{A}_\Gamma(\Bc) = \sum_\rho \langle\gc{}^2\rangle(\rho,\Bc)
+  \qquad[\text{unitless},\ \langle\gc{}^2\rangle\in[0,1]].
+\end{equation}
+Using a mean rather than a sum over wells matters. The number of trapped wells grows with
+$\Bc$, so a sum would put a phase-space-volume factor back in, which is what Option A is meant
+to exclude.
+
+\section{Option B: $v\tau_b$-weighted metrics (T$^{-1}$)}
+
+Option B keeps the full phase-space average of Eq.~\eqref{eq:common} and removes only the
+quadrature over $\Bc$. That is, it evaluates the integrand at a single value of $\Bc$.
+
+\paragraph{$\Gamma_c$ side.}
+\begin{equation}
+  \frac{\partial\Gamma_c}{\partial\lambda^{-1}}(\rho,\Bc) =
+  \frac{1}{\Bc^2}\,
+  \frac{\big\langle\sum_w v\tau_b\,(\tfrac{\pi}{2}\gc)^2\big\rangle_\alpha}
+       {V_\psi\,(T/N_\mathrm{FP})\,\sqrt2},
+  \qquad
+  \mathcal{B}_\Gamma(\Bc) = \sum_\rho \frac{\partial\Gamma_c}{\partial\lambda^{-1}}(\rho,\Bc).
+\end{equation}
+
+\paragraph{$\Dres$ side.} From Eq.~\eqref{eq:Dres} with $d\lambda=-d\Bc/\Bc^2$,
+\begin{equation}
+  \frac{\partial\Dres}{\partial\lambda^{-1}}(\rho,\Bc) =
+  \frac{1}{\Bc^2}\,
+  \frac{\sum_w\sum_\alpha v\tau_b(\rho,\alpha,\Bc,w)\;\dres(\rho,\Bc)}
+       {2\,N_\alpha\,\big\langle\int_0^L d\ell/B\big\rangle_\alpha},
+  \qquad
+  \mathcal{B}_\Delta(\Bc) = \sum_\rho \frac{\partial\Dres}{\partial\lambda^{-1}}(\rho,\Bc).
+\end{equation}
+Because $\dres$ is independent of $\alpha$, this factorizes as
+$\partial\Dres/\partial\lambda^{-1} = \dres\cdot W$, where the phase-space weight is
+\begin{equation}
+  W(\rho,\Bc) = \frac{\langle v\tau_b\rangle_\alpha}{2\,\Bc^2\,\langle\int d\ell/B\rangle_\alpha}
+  \qquad[\mathrm{T}^{-1}]
+\end{equation}
+(with one well per field line, as used here). Option B is therefore Option A's $\dres$
+weighted by the fraction of phase space that orbits at this pitch occupy.
+
+\paragraph{Units.} $v\tau_b$ is in m, $\int d\ell/B$ in m/T and $\Bc^{-2}$ in T$^{-2}$, so both
+integrands are in T$^{-1}$. Integrating over $\Bc$ gives back the unitless $\Gamma_c$ and $\Dres$.
+
+\section{Summary}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright}p{3.1cm}>{\raggedright}p{5.4cm}>{\raggedright\arraybackslash}p{5.6cm}}
+\toprule
+ & Option A: pitch-local & Option B: $v\tau_b$-weighted \\
+\midrule
+$\Gamma_c$ metric & $\sum_\rho\langle\gc{}^2\rangle_{\alpha,w\,\mathrm{valid}}$ &
+  $\sum_\rho\partial\Gamma_c/\partial\lambda^{-1}$ \\
+$\Dres$ metric & $\sum_\rho\dres = \sum_{\rho,q}w_\mathrm{res}\Delta s_q^4$ &
+  $\sum_\rho\partial\Dres/\partial\lambda^{-1} = \sum_\rho\dres\,W$ \\
+Units & none & T$^{-1}$ \\
+Phase-space weight & none & $v\tau_b/\Bc^2$, normalized by $\int d\alpha\,d\ell/B$ \\
+Integral over $\lambda^{-1}$ & none & none (integrand at $\lambda^{-1}=\Bc$) \\
+Integrates to & --- & $\Gamma_c(\rho)$, $\Dres(\rho)$ \\
+What it tests & which pitches each proxy flags as bad &
+  how much phase space (how many particles) is affected at this pitch \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The FIRM3D loss fraction counts particles, so Option B is the one whose \emph{magnitude}
+should track it. Option A shows whether each proxy picks out the right $\Bc$ range
+without the phase-space weighting changing the shape of the curve.
+For plotting, each curve is scaled to its own maximum, so only the \emph{shapes} of the
+curves are compared, not their absolute values.
+
+\section{Remaining differences between the $\Gamma_c$ and $\Dres$ evaluations}
+\begin{itemize}
+  \item \textbf{Wells.} $\Dres$ uses the first well on each of $N_\eta=20$ field lines,
+        followed over 4 toroidal transits. $\Gamma_c$ follows each field line for $T=20$
+        field-period transits and keeps up to 80 wells.
+  \item \textbf{Validity.} $\Dres$ counts a $(\rho,\Bc)$ point only if the orbit is trapped on
+        all field lines. $\langle\gc{}^2\rangle$ averages over whichever wells exist.
+        This mainly affects $\Bc$ near $\min|B|$ and $\max|B|$.
+  \item \textbf{Meaning of $\sum_\rho$.} $\gc{}^2$ is defined on every surface, so its
+        $\rho$-sum measures how bad the drift is across the whole plasma.
+        $\dres$ is non-zero only on the surfaces bracketing $\Omega=0$, so its $\rho$-sum is
+        effectively the island measure at the precession-reversal surface.
+        Only the dependence on $\Bc$ (or $\beta$) is directly comparable.
+\end{itemize}
+
+\section{Implementation and verification}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{>{\raggedright}p{4.0cm}>{\raggedright\arraybackslash}p{10.2cm}}
+\toprule
+Quantity & Implementation \\
+\midrule
+$\partial\Gamma_c/\partial\lambda^{-1}$ & DESC \code{"Gamma_c(B_crit)"},
+  \code{desc/compute/_fast_ion_GammaCmod.py} \\
+$\langle\gc{}^2\rangle$ & DESC \code{"<gamma_c^2>(B_crit)"}, same module \\
+$\dres$ & \code{TrappedResonance(pitch_invs=B_crit)} at DESC\_TrappedRes commit
+  \code{4b77719}; $\sum_q$ \code{res_weight * Delta_s_prof**4} \\
+$\partial\Dres/\partial\lambda^{-1}$ & \code{"trapped EP resonance(B_crit)"} /
+  \code{TrappedResonanceBcrit}, \code{desc/compute/_trapped_resonanceDmod.py} in the
+  pinned checkout \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+{\sloppy
+Checks performed:
+\begin{itemize}
+  \item $\sum_k w_k\,\partial\Gamma_c/\partial\lambda^{-1}(B_{\mathrm{crit},k})$ on DESC's Simpson nodes
+        reproduces \code{Gamma_c} (relative error $<10^{-6}$).
+  \item $\sum_k w_k\,\partial\Dres/\partial\lambda^{-1}(B_{\mathrm{crit},k})$ on the objective's own
+        Simpson pitch grid reproduces the scalar \code{TrappedResonance} output on every
+        surface (relative error $\sim10^{-17}$).
+  \item The $\dres$ returned by the new module matches the existing reduction to within
+        $10^{-20}$ (Dres\_optimized) and to within $2\times10^{-7}$ relative (the $\beta$
+        scan, against the packaged npz data).
+  \item $\langle\gc{}^2\rangle\in[0,1]$, and it is exactly $0$ for
+        $\Bc\notin[\min|B|,\max|B|]$ on a surface.
+\end{itemize}
+
+}
+
+\paragraph{Settings.} $\Dres$ (Fig.~13): 60 surfaces, $N_\eta=20$, $(M,N)=(0,1)$, 4 transits,
+one well, 48-point quadrature, $q\le5$, 3.5\,MeV alphas, bump weighting with
+$\Delta\Omega=0.002$. The Dres\_optimized case uses linear weighting.
+$\Gamma_c$: the same 60 surfaces, field-line map $X\times Y=32\times64$, $T=20$, up to 80 wells.
+
+\end{document}

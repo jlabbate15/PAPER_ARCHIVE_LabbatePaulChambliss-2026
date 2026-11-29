@@ -1,0 +1,36 @@
+
+==================== precise QA ====================
+unscaled wout: V=0.60032, a=0.17178, volavgB=0.99551, Phi=0.08700
+
+  scale_vmec_input.py (match V_t): L = 9.04603, b = Bt/Bc = 5.89109
+    rescaled: V=444.3859, a=1.5539, Brms=5.8646, Babs=5.8562, Phi=41.9403
+    expected: V=444.3859, a=1.5539, Brms=5.8646, Phi=41.9403
+    normalized force error: unscaled 4.083e-02, rescaled 4.083e-02
+
+  alternative (match a_t): L = 9.92221, b = Bt/Bc = 5.89109
+    rescaled: V=586.4228, a=1.7044, Brms=5.8646, Babs=5.8562, Phi=50.4582
+    expected: V=586.4228, a=1.7044, Brms=5.8646, Phi=50.4582
+    normalized force error: unscaled 4.083e-02, rescaled 4.083e-02
+
+  USED by FIRM3D  (boozmn6_wout_precise_QA.nc): V=586.4300, a=1.7044, Brms=5.8646, Babs=5.8556, Phi=50.4823
+  USED by DESC    (desc_eq6_wout_precise_QA.h5): V=586.4300, a=1.7044, Brms=5.8646, Babs=5.8556, Phi=50.4823
+  targets: V_t=444.3859, a_t=1.70442, B_t=5.8646
+  -> used V / V_t = 1.3196;  used a / a_t = 1.00000;  used sqrt<B^2> / B_t = 1.00000
+
+==================== precise QH ====================
+unscaled wout: V=0.30193, a=0.12412, volavgB=0.99635, Phi=0.04000
+
+  scale_vmec_input.py (match V_t): L = 11.37499, b = Bt/Bc = 5.88608
+    rescaled: V=444.3859, a=1.4118, Brms=5.8646, Babs=5.8481, Phi=30.4640
+    expected: V=444.3859, a=1.4118, Brms=5.8646, Phi=30.4640
+    normalized force error: unscaled 2.599e-02, rescaled 2.599e-02
+
+  alternative (match a_t): L = 13.73242, b = Bt/Bc = 5.88608
+    rescaled: V=781.8958, a=1.7044, Brms=5.8646, Babs=5.8481, Phi=44.3997
+    expected: V=781.8958, a=1.7044, Brms=5.8646, Phi=44.3997
+    normalized force error: unscaled 2.599e-02, rescaled 2.599e-02
+
+  USED by FIRM3D  (boozmn_wout_precise_QH.nc): V=781.9068, a=1.7044, Brms=5.8646, Babs=5.8445, Phi=41.8639
+  USED by DESC    (desc_eq2_wout_precise_QH.h5): V=781.9068, a=1.7044, Brms=5.8646, Babs=5.8445, Phi=41.8639
+  targets: V_t=444.3859, a_t=1.70442, B_t=5.8646
+  -> used V / V_t = 1.7595;  used a / a_t = 1.00000;  used sqrt<B^2> / B_t = 1.00000

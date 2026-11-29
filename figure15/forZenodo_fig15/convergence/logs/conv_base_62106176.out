@@ -1,0 +1,18 @@
+Lmod has detected the following error: Cannot load module "cray-hdf5/1.14.3.7"
+because these module(s) are loaded:
+   cray-hdf5-parallel
+
+While processing the following module(s):
+    Module fullname     Module Filename
+    ---------------     ---------------
+    cray-hdf5/1.14.3.7  /opt/cray/pe/lmod/modulefiles/compiler/gnu/12.0/cray-hdf5/1.14.3.7.lua
+
+None /pscratch/sd/j/jlabbate/codes/firm3d_revisions/firm3d/src/firm3dpp.cpython-313-x86_64-linux-gnu.so
+ae063c1dab483e6794a2f7da1f8b1026fff002e4
+e17df3b4beae8f5731ea3c22dd98f2fb  /pscratch/sd/j/jlabbate/codes/fig15_collisions_scripts/convergence_checks/../fig15_collisions.py
+GPU 0: NVIDIA A100-SXM4-40GB (UUID: GPU-6b26d053-e8fc-704d-10cb-9c1e822a74ab)
+GPU 1: NVIDIA A100-SXM4-40GB (UUID: GPU-be3554b8-856b-5918-86c8-57e9e1fd86a2)
+GPU 2: NVIDIA A100-SXM4-40GB (UUID: GPU-ec3c6c56-1f15-3a01-c29c-381513fbba01)
+GPU 3: NVIDIA A100-SXM4-40GB (UUID: GPU-cbe2a489-4cd7-1704-b2de-9f336cc873af)
+start Fri Nov 27 11:18:19 AM PST 2026
+end Fri Nov 27 11:45:33 AM PST 2026

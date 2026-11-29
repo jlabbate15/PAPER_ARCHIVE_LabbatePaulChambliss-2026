@@ -1,0 +1,2 @@
+# Bcrit loss_count loss_fraction
+4.73045275e+00 nan nan
