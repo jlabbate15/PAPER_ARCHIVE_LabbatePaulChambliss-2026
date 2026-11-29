@@ -5,6 +5,45 @@ Self-contained data + scripts for the ρ = 0.35–0.55 three-panel figure at
 Extracted 2026-07-30 from
 `July_2026/20260729_precise_QA_trapped_map_energy_scan/`.
 
+## Code versions
+
+| Code | Repository | Branch | Commit |
+|---|---|---|---|
+| DESC (TR prediction) | `git@github.com:jlabbate15/DESC_TrappedRes.git` | `ejp-merge-master` | `18f533ef0edf7d1f17cf9c939ae24757cf9ab777` (2026-07-29, the branch head when this bundle was extracted) |
+| FIRM3D (Poincaré map) | `git@github.com:ColumbiaStellaratorTheory/firm3d.git` | `master` | `ae063c1dab483e6794a2f7da1f8b1026fff002e4` (2026-10-31) |
+
+Notes on these versions:
+
+- **DESC.** `run_tr_objective.py` does **not** run on the current tip of
+  `ejp-merge-master`. Commit `e1922f492` (2026-08-12) renamed the
+  `TrappedResonance` argument `num_rho` to `rho`. Use the commit above, or any
+  later commit before `e1922f492`: with `pitch_invs` set, they return the same
+  per-resonance dictionary. Use an env that has `interpax_fft` and `optax`
+  (here `desc-env`: JAX 0.7.2, interpax_fft 0.1.0, optax 0.2.8, CPU).
+- **FIRM3D.** The original map was made on Delta with FIRM3D `master` from late
+  July 2026, probably `a3f530da` (2026-07-25). That exact commit was not
+  recorded. On current `master`, `TrappedPoincare` has moved, so line 54 of
+  `trapped_map_precise_QA_energy_scan.py` must read
+  `from firm3d.trajectory_helpers import TrappedPoincare` instead of
+  `from firm3d.field.trajectory_helpers import TrappedPoincare`. No other change
+  is needed. `master` has also corrected `ALPHA_PARTICLE_MASS` from 2m_p + 2m_n
+  to the measured value, a 0.75% change. The map is therefore not bit-identical
+  to the original, but the island structure is the same.
+
+**Regenerated 2026-11-29 on Perlmutter** with the commits above: 1 CPU node,
+256 MPI ranks, 24 min, inputs from `DESC_TrappedRes/island_benchmarks/precise_qa/`
+(`precise_QA_output.h5`, `wout_precise_QA_desc.nc`). The results match the
+paper figure:
+
+- **Map:** 11460 initial conditions, 9369 (81.8%) completing all 3000 returns
+  (the original had 9474, 82.7%).
+- **TR prediction:** reproduces the widths in the table below exactly (1/1 =
+  0.01536, 1/2 = 0.00734, 1/3 = 0.03789, 2/3 = 0.01171). δ_res peaks at about
+  8.4e-8 (f_L) and 4.8e-8 (f_b) at ρ = 0.40.
+
+The data files are not included in this bundle. Regenerate them as described
+below. The scripts are in `data-gen/` and `plotting/`, not `scripts/`.
+
 ## The figures
 
 | file | what it is |
