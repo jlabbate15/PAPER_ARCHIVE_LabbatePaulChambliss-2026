@@ -1,0 +1,135 @@
+{
+  "Bcrit_T": 5.04,
+  "nominal_energy_MeV": 3.5,
+  "displayed_window": [
+    0.24,
+    0.55
+  ],
+  "trajectories": [
+    {
+      "index": 0,
+      "s0": 0.28,
+      "eta0": 0.0,
+      "color": "#0072b2",
+      "file": "initial_00.npz",
+      "section_crossings": 4096,
+      "half_bounces": 12722,
+      "displayed_s_range": [
+        0.24000157169075115,
+        0.4998851448559048
+      ],
+      "full_mirror_s_range": [
+        0.09446753161415278,
+        0.4998851448559048
+      ],
+      "all_retained_points_pass_branch_audit": true,
+      "stop_reason": "completed"
+    },
+    {
+      "index": 1,
+      "s0": 0.34,
+      "eta0": 0.0,
+      "color": "#e69f00",
+      "file": "initial_01.npz",
+      "section_crossings": 4096,
+      "half_bounces": 14396,
+      "displayed_s_range": [
+        0.2400509501556261,
+        0.5107122345182971
+      ],
+      "full_mirror_s_range": [
+        0.09336827592977837,
+        0.5108457514102501
+      ],
+      "all_retained_points_pass_branch_audit": true,
+      "stop_reason": "completed"
+    },
+    {
+      "index": 2,
+      "s0": 0.38,
+      "eta0": 0.0,
+      "color": "#cc79a7",
+      "file": "initial_02.npz",
+      "section_crossings": 4096,
+      "half_bounces": 14242,
+      "displayed_s_range": [
+        0.24001004932050554,
+        0.506403893140626
+      ],
+      "full_mirror_s_range": [
+        0.09410881132777042,
+        0.506403893140626
+      ],
+      "all_retained_points_pass_branch_audit": true,
+      "stop_reason": "completed (reused existing identical initial condition)"
+    },
+    {
+      "index": 3,
+      "s0": 0.44,
+      "eta0": 0.0,
+      "color": "#d55e00",
+      "file": "initial_03.npz",
+      "section_crossings": 4096,
+      "half_bounces": 8748,
+      "displayed_s_range": [
+        0.43809695665887005,
+        0.5499701440221649
+      ],
+      "full_mirror_s_range": [
+        0.4380000482038362,
+        0.55474298257661
+      ],
+      "all_retained_points_pass_branch_audit": true,
+      "stop_reason": "completed"
+    },
+    {
+      "index": 4,
+      "s0": 0.38,
+      "eta0": 2.0943951023931953,
+      "color": "#009e73",
+      "file": "initial_04.npz",
+      "section_crossings": 4096,
+      "half_bounces": 8192,
+      "displayed_s_range": [
+        0.32564043477425353,
+        0.3886279152555672
+      ],
+      "full_mirror_s_range": [
+        0.32563998506775477,
+        0.3886279152555672
+      ],
+      "all_retained_points_pass_branch_audit": true,
+      "stop_reason": "completed"
+    },
+    {
+      "index": 5,
+      "s0": 0.46,
+      "eta0": 2.0943951023931953,
+      "color": "#56b4e9",
+      "file": "initial_05.npz",
+      "section_crossings": 4096,
+      "half_bounces": 13944,
+      "displayed_s_range": [
+        0.24000584604769604,
+        0.4990498987909668
+      ],
+      "full_mirror_s_range": [
+        0.09391070761645857,
+        0.4994147107381666
+      ],
+      "all_retained_points_pass_branch_audit": true,
+      "stop_reason": "completed"
+    }
+  ],
+  "point_color": "One fixed color per initial condition, matching its initial-position star.",
+  "orientation": "dB/dtheta > 0 and iota*dB/dtheta + dB/dzeta > 0",
+  "caveat": "The displayed local section is fold-free; full trajectories can leave the displayed window.",
+  "field_source": "inputs/qa_boozmn.nc",
+  "resolution": 48,
+  "tol": 1e-09,
+  "solver_axis": 0,
+  "field_module": "original-session:boozermagneticfield.py",
+  "compiled_module": "original-session:firm3dpp.cpython-314-darwin.so",
+  "elapsed_seconds": 43.39214015007019,
+  "peak_RSS_MiB": 711.359375
+}

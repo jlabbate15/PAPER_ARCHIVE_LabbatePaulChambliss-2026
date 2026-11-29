@@ -1,0 +1,37 @@
+{
+  "initial_index": 1,
+  "s0": 0.34,
+  "eta0": 0.0,
+  "chi0": 0.6883049148243051,
+  "Bcrit_T": 5.04,
+  "initial_B_T": 5.04,
+  "trajectory_columns": [
+    "t",
+    "s",
+    "theta_B",
+    "zeta_B",
+    "v_parallel"
+  ],
+  "helicity": {
+    "M": 1,
+    "N": 0,
+    "Mp": 0,
+    "Np": 2
+  },
+  "tmax_requested_s": 0.0082,
+  "final_time_s": 0.008199999999999999,
+  "dt_save_s": 2.5e-07,
+  "tol": 1e-09,
+  "axis": 0,
+  "samples": 32801,
+  "s_range": [
+    0.09339838984494046,
+    0.573418641772745
+  ],
+  "max_relative_energy_error": 3.7565832078367833e-06,
+  "field_source": "inputs/qa_boozmn.nc",
+  "field_module": "original-session:boozermagneticfield.py",
+  "compiled_module": "original-session:firm3dpp.cpython-314-darwin.so",
+  "elapsed_seconds": 1.655344009399414,
+  "peak_RSS_MiB": 565.390625
+}

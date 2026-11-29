@@ -1,0 +1,19 @@
+{
+  "index": 2,
+  "s0": 0.38,
+  "eta0": 0.0,
+  "color": "#cc79a7",
+  "file": "initial_02.npz",
+  "section_crossings": 4096,
+  "half_bounces": 14242,
+  "displayed_s_range": [
+    0.24001004932050554,
+    0.506403893140626
+  ],
+  "full_mirror_s_range": [
+    0.09410881132777042,
+    0.506403893140626
+  ],
+  "all_retained_points_pass_branch_audit": true,
+  "stop_reason": "completed (reused existing identical initial condition)"
+}

@@ -1,0 +1,19 @@
+{
+  "index": 4,
+  "s0": 0.38,
+  "eta0": 2.0943951023931953,
+  "color": "#009e73",
+  "file": "initial_04.npz",
+  "section_crossings": 4096,
+  "half_bounces": 8192,
+  "displayed_s_range": [
+    0.32564043477425353,
+    0.3886279152555672
+  ],
+  "full_mirror_s_range": [
+    0.32563998506775477,
+    0.3886279152555672
+  ],
+  "all_retained_points_pass_branch_audit": true,
+  "stop_reason": "completed"
+}

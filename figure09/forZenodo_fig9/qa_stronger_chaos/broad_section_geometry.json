@@ -1,0 +1,24 @@
+{
+  "Bcrit_T": 5.04,
+  "checked_radial_window": [
+    0.24,
+    0.75
+  ],
+  "displayed_window": [
+    0.24,
+    0.55
+  ],
+  "surfaces": 65,
+  "eta_samples": 256,
+  "theta_bracket_samples": 513,
+  "min_root_count": 2,
+  "max_root_count": 2,
+  "root_sign_mismatches": 0,
+  "min_abs_dB_dtheta": 0.1600272825999853,
+  "min_abs_field_line_derivative": 0.04805910551904519,
+  "max_root_residual_T": 2.930988785010413e-14,
+  "numerical_fold_check_passed": true,
+  "caveat": "Sampled geometric check; no global claim for the orbit outside this window.",
+  "elapsed_seconds": 3.363295078277588,
+  "peak_RSS_MiB": 253.765625
+}

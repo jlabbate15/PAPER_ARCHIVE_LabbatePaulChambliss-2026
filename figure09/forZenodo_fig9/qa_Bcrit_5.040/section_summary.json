@@ -1,0 +1,20 @@
+{
+  "Bcrit": 5.04,
+  "ns": 48,
+  "neta": 128,
+  "s_window": [
+    0.24,
+    0.75
+  ],
+  "finite_fraction": 1.0,
+  "J_range": [
+    1.687937952940686,
+    8.556035363552045
+  ],
+  "max_B_residual": 9.962697333776305e-11,
+  "min_chi_slope": 0.16007166334259507,
+  "min_line_slope": 0.04812942640079497,
+  "runtime_seconds": 36.7964289188385,
+  "peak_RSS_MiB": 739.4375,
+  "J_definition": "Energy-normalized one-way field-line integral sqrt(1-B/Bcrit) dl, in meters"
+}
