@@ -49,7 +49,7 @@ The Boozer-coordinate file (`boozmn.nc`) is not included. The run scripts regene
 
 ## Software
 
-- FIRM3D, https://github.com/ColumbiaStellaratorTheory/firm3d, commit `ae063c1dab483e6794a2f7da1f8b1026fff002e4` (31 Oct 2026, merge of PR #67), built with MPI support.
+- FIRM3D, https://github.com/ColumbiaStellaratorTheory/firm3d, branch `master`, commit `ae063c1dab483e6794a2f7da1f8b1026fff002e4` (31 Oct 2026, merge of PR #67 into `master`), built with MPI support.
 - Python 3.13 with NumPy, Matplotlib, mpi4py and Jupyter.
 
 ## Reproducing the figure

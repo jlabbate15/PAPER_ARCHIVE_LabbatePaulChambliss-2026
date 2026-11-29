@@ -41,7 +41,7 @@ SHA256SUMS
 | Component | Version |
 |---|---|
 | DESC | fork `DESC_TrappedRes`, branch `ejp`, commit `e2638d76c449c6865db3365806af9e73499111e5` (2026-07-04); editable install. There are no uncommitted edits under `desc/`; `pip` reports `.dirty` only because of untracked files and a deleted test notebook. |
-| FIRM3D | `ColumbiaStellaratorTheory/firm3d`, commit `ae063c1dab483e6794a2f7da1f8b1026fff002e4` (merge of PR #67), editable install, plus the local edits in `common/firm3d_poincare_local_changes.diff`. Those edits only add `rasterized=True`, an optional `save_points` argument to the plot routine, and a comment. They do not change the orbits. |
+| FIRM3D | `ColumbiaStellaratorTheory/firm3d`, branch `master`, commit `ae063c1dab483e6794a2f7da1f8b1026fff002e4` (2026-10-31; merge of PR #67 into `master`), editable install, plus the local edits in `common/firm3d_poincare_local_changes.diff`. Those edits only add `rasterized=True`, an optional `save_points` argument to the plot routine, and a comment. They do not change the orbits. |
 | Python stack | Python 3.13.18, numpy 2.2.6, jax 0.6.2 (CPU), scipy 1.15.3, matplotlib 3.10.5; conda env `firm3d_revisions` |
 | Machine | NERSC Perlmutter CPU nodes. The archived Slurm scripts have the allocation (`#SBATCH -A`) line removed; add your own account to run them. |
 
