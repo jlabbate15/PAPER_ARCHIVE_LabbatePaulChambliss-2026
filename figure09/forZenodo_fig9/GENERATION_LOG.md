@@ -126,7 +126,7 @@ Arguments:
 
 **Magnetic field.** A QI booz_xform file. **Not distributed.** All `boozmn_filename` entries in the archived scripts are placeholders.
 
-**FIRM3D.** The runs used the local FIRM3D checkout (`ColumbiaStellaratorTheory/firm3d`) on 2026-06-10. The exact commit at run time was not recorded.
+**FIRM3D.** [FIRM3D](https://github.com/ColumbiaStellaratorTheory/firm3d) commit `f298805dcac9bc2a5a3bf4fb3ffd366805262e4d` (branch `fix/cuda-detection`). See the README's "Software versions" section.
 
 **Notebook kernel.** Python 3.11.7.
 
@@ -221,6 +221,8 @@ The archived copy of that output is `inputs/qi_convection_threepanel.pdf` (SHA-2
 2. `qi_export_fig9_contour_paths.py ARCHIVE_DIR` (archived from `export_fig9_curves.py`) extracts the contours.
    - It reads `J_grid_<star_sheet>` and draws 14 evenly spaced levels between the grid's minimum and maximum (`linspace(min, max, 16)[1:-1]`), plus the level through the launch point.
    - It writes the polylines with Matplotlib's contour routine.
+
+**Software.** DESC: [`DESC_TrappedRes`](https://github.com/jlabbate15/DESC_TrappedRes) commit `103b33f26b40dd8cc6189881e4ba38f7a18ddaee` (branch `jpar-graze-flux`). FIRM3D: [FIRM3D](https://github.com/ColumbiaStellaratorTheory/firm3d) commit `f298805dcac9bc2a5a3bf4fb3ffd366805262e4d` (branch `fix/cuda-detection`).
 
 **Check.** On 2026-11-29, the export script was run on the archived `plus_chiminus` grid. It reproduced the content of `inputs/qi_fig9_contour_paths.json` exactly; the files differ only by a trailing newline. The DESC script was not rerun.
 

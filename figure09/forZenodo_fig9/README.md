@@ -61,7 +61,7 @@ To rebuild that PDF, open the notebook, create `qi_upstream/figures/`, and run t
 
 ## Regenerating the physics data (optional)
 
-This step needs a working [FIRM3D](https://github.com/ColumbiaStellaratorTheory/firm3d) installation with its compiled extension. The archived QA data were computed with FIRM3D commit `f298805dcac9bc2a5a3bf4fb3ffd366805262e4d`.
+This step needs a working FIRM3D installation with its compiled extension, at the version listed under [Software versions](#software-versions).
 
 **QA row.** The QA field `inputs/qa_boozmn.nc` is included. Run:
 
@@ -73,6 +73,17 @@ python make_figure9_rows.py --data-dir regenerated
 `regenerate_qa.py` runs five FIRM3D stages one after another, each in a single process; together they take a few minutes. They are listed in `GENERATION_LOG.md`. The orbits are chaotic, so a fresh integration with a different compiler or library version will not reproduce every crossing point exactly. The statistics and contours will match.
 
 **QI row.** `qi_upstream/qi_trapped_map_Bc624.py` and `qi_upstream/qi_plot_trajectory_QIconv.py` are the FIRM3D run files that produced the QI data. They need a QI booz_xform file, which is not distributed: set `boozmn_filename` before running them under `mpiexec`.
+
+## Software versions
+
+The data for Figure 9 were computed with these versions:
+
+| Code | Repository | Commit | Branch |
+|---|---|---|---|
+| DESC | [jlabbate15/DESC_TrappedRes](https://github.com/jlabbate15/DESC_TrappedRes) | `103b33f26b40dd8cc6189881e4ba38f7a18ddaee` | `jpar-graze-flux` |
+| FIRM3D | [ColumbiaStellaratorTheory/firm3d](https://github.com/ColumbiaStellaratorTheory/firm3d) | `f298805dcac9bc2a5a3bf4fb3ffd366805262e4d` | `fix/cuda-detection` |
+
+DESC is used only by `qi_upstream/qi_compute_jpar_desc.py`, the QI J∥ grid. FIRM3D is used by the QA stages and the QI run files. Plotting the figures from the archived data needs neither code: see `requirements.txt`.
 
 ## Contents
 
