@@ -36,7 +36,7 @@ from firm3d.util.mpi import comm_size, comm_world, verbose
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument(
     "--equil",
-    default="wout_v20250319_v2_HighShear_000_000000_desc.nc",
+    default="placeholder",
     help="VMEC/DESC wout file (zero-beta v2 HighShear by default)",
 )
 parser.add_argument("--tag", default="v2_HighShear_beta0", help="output file prefix")

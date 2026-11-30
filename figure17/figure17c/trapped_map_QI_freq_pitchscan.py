@@ -14,7 +14,7 @@ from firm3d.util.constants import (
 from firm3d.util.functions import in_github_actions, proc0_print, setup_logging
 from firm3d.util.mpi import comm_size, comm_world, verbose
 
-boozmn_filename = "/Users/paullab/codes/firm3d/examples/trapped_map_QI/wout_v20250319_v2_HighShear_000_000000_desc.nc"
+boozmn_filename = "placeholder"
 charge = ALPHA_PARTICLE_CHARGE
 mass = ALPHA_PARTICLE_MASS
 Ekin = FUSION_ALPHA_PARTICLE_ENERGY

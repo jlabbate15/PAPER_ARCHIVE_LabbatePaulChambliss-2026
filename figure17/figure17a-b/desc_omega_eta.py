@@ -47,12 +47,8 @@ from desc.objectives._trapped_resonance import TrappedResonance
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument(
     "--eq",
-    default=str(
-        Path.home()
-        / "Elizabeth Paul Dropbox/Elizabeth J. Paul/Princeton Dropbox data"
-        / "March_2026/20260302_highshear_squid_island_benchmark/run_desc/beta_0"
-        / "wout_v20250319_v2_HighShear_000_000000_desc.h5"
-    ),
+    default="wout_v20250319_v2_HighShear_000_000000_desc.h5",
+    help="DESC equilibrium file (zero-beta v2 HighShear by default)",
 )
 parser.add_argument("--bcrit", type=float, nargs="+", default=[5.962, 6.469])
 parser.add_argument(
