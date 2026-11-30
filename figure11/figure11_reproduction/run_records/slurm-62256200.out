@@ -1,0 +1,14 @@
+START nrho=80 stab
+DONE nrho=80 stab: tr_max=0.00389807210015443 tr_sum=0.02254907195155752 seconds=55.6 peak_MiB=8422.7
+START nrho=80 nostab
+DONE nrho=80 nostab: tr_max=0.002577568290587506 tr_sum=0.02209811635760414 seconds=55.7 peak_MiB=8428.8
+{
+  "reference_sha256": "c5e02f96832462192d6a481a6422d3329a85fad20b4edd383bc17cd04d9bbfc3",
+  "equilibrium_sha256": "c3a5ecab3e61920b75a98e1411ea2b044ccad69a4bceca12ec33d0aa68374665",
+  "source_tree_sha256": "37cd1cc52c7640f989f05271804dc2bdc5679f83efc692cf893ff9b9da7704fa",
+  "rtol": 1e-08,
+  "atol": 1e-12,
+  "all_match": true,
+  "max_relative_error": 3.7502449332798e-10,
+  "full_original_scan": false
+}

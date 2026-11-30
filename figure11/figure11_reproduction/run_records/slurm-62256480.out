@@ -1,0 +1,40 @@
+START nrho=10 stab
+DONE nrho=10 stab: tr_max=0.005150217649235203 tr_sum=0.014833191008776 seconds=19.5 peak_MiB=1821.2
+START nrho=10 nostab
+DONE nrho=10 nostab: tr_max=0.01166181398272917 tr_sum=0.04564549126559229 seconds=19.3 peak_MiB=1832.6
+START nrho=20 stab
+DONE nrho=20 stab: tr_max=0.003250404130408175 tr_sum=0.01576628645005882 seconds=23.8 peak_MiB=2770.3
+START nrho=20 nostab
+DONE nrho=20 nostab: tr_max=0.003534135940538505 tr_sum=0.02795241047151836 seconds=23.7 peak_MiB=2779.0
+START nrho=30 stab
+DONE nrho=30 stab: tr_max=0.003630121490619234 tr_sum=0.01772944094519679 seconds=29.4 peak_MiB=3718.8
+START nrho=30 nostab
+DONE nrho=30 nostab: tr_max=0.002461502587574975 tr_sum=0.023722513856739 seconds=29.3 peak_MiB=3719.3
+START nrho=40 stab
+DONE nrho=40 stab: tr_max=0.004473161786572036 tr_sum=0.01903652264866645 seconds=34.4 peak_MiB=4659.4
+START nrho=40 nostab
+DONE nrho=40 nostab: tr_max=0.00195693614015501 tr_sum=0.02260877184194444 seconds=34.5 peak_MiB=4653.2
+START nrho=55 stab
+DONE nrho=55 stab: tr_max=0.003020536357981715 tr_sum=0.02179524639586572 seconds=42.8 peak_MiB=6072.5
+START nrho=55 nostab
+DONE nrho=55 nostab: tr_max=0.001523847475442844 tr_sum=0.02149289009559582 seconds=42.7 peak_MiB=6075.6
+REUSE nrho=80 stab
+REUSE nrho=80 nostab
+START nrho=110 stab
+DONE nrho=110 stab: tr_max=0.002800021405146372 tr_sum=0.0234347034001586 seconds=71.7 peak_MiB=11237.4
+START nrho=110 nostab
+DONE nrho=110 nostab: tr_max=0.004483272917120951 tr_sum=0.02449083865353306 seconds=71.9 peak_MiB=11236.7
+START nrho=140 stab
+DONE nrho=140 stab: tr_max=0.002511570069618459 tr_sum=0.0240584290260819 seconds=87.6 peak_MiB=14049.4
+START nrho=140 nostab
+DONE nrho=140 nostab: tr_max=0.3422944583677981 tr_sum=0.3686760526752387 seconds=87.6 peak_MiB=14053.8
+{
+  "reference_sha256": "c5e02f96832462192d6a481a6422d3329a85fad20b4edd383bc17cd04d9bbfc3",
+  "equilibrium_sha256": "c3a5ecab3e61920b75a98e1411ea2b044ccad69a4bceca12ec33d0aa68374665",
+  "source_tree_sha256": "37cd1cc52c7640f989f05271804dc2bdc5679f83efc692cf893ff9b9da7704fa",
+  "rtol": 1e-08,
+  "atol": 1e-12,
+  "all_match": true,
+  "max_relative_error": 1.842697924988606e-09,
+  "full_original_scan": true
+}

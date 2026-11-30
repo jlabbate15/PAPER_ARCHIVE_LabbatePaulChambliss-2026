@@ -1,0 +1,12 @@
+diff --git a/desc/compute/_trapped_resonance.py b/desc/compute/_trapped_resonance.py
+--- a/desc/compute/_trapped_resonance.py
++++ b/desc/compute/_trapped_resonance.py
+@@ -823,7 +823,7 @@
+             (iotas.shape[0], points_0.shape[1], points_0.shape[2], points_0.shape[3]),
+         )
+         delta_chi = jnp.abs(jnp.abs(points_0 - points_1) * (M * iotas_bc - N * nfp))
+-        s_drift_out = jnp.where(delta_chi < float(2 * jnp.pi), s_drift_out, fill_value)
++        s_drift_out = jnp.where(delta_chi < float(2.5 * jnp.pi), s_drift_out, fill_value)
+ 
+     # --- 2. Resonance physics (cross-surface) ---
+     res = _resonance_physics(

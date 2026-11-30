@@ -1,0 +1,34 @@
+Loading equilibrium from scan_runs/iota_scan42/job_038_nfp2_QA_AR3p5_iota0p6_stab_trw1p0_nt32_100it/final.h5 ...
+  NFP=2  M=4  N=4
+  Baseline: kpt=50, num_transit=5, num_rho=80
+
+
+============================================================
+stab_sacrifice = True
+============================================================
+
+  Sweeping tr_num_rho over [10, 20, 30, 40, 55, 80, 110, 140]
+    tr_num_rho=   10  tr_max=5.1502e-03  tr_sum=1.4833e-02  (17.8s)
+    tr_num_rho=   20  tr_max=3.2504e-03  tr_sum=1.5766e-02  (19.5s)
+    tr_num_rho=   30  tr_max=3.6301e-03  tr_sum=1.7729e-02  (23.8s)
+    tr_num_rho=   40  tr_max=4.4732e-03  tr_sum=1.9037e-02  (28.0s)
+    tr_num_rho=   55  tr_max=3.0205e-03  tr_sum=2.1795e-02  (34.7s)
+    tr_num_rho=   80  tr_max=3.8981e-03  tr_sum=2.2549e-02  (45.3s) <-- baseline
+    tr_num_rho=  110  tr_max=2.8000e-03  tr_sum=2.3435e-02  (57.9s)
+    tr_num_rho=  140  tr_max=2.5116e-03  tr_sum=2.4058e-02  (70.1s)
+  Sidecar saved → scan_runs/tr_resolution_v14_20260702_1transit_fl_bt_fix/tr_resolution_v14_num_rho.json
+
+============================================================
+stab_sacrifice = False
+============================================================
+
+  Sweeping tr_num_rho over [10, 20, 30, 40, 55, 80, 110, 140]
+    tr_num_rho=   10  tr_max=1.1662e-02  tr_sum=4.5645e-02  (15.3s)
+    tr_num_rho=   20  tr_max=3.5341e-03  tr_sum=2.7952e-02  (18.0s)
+    tr_num_rho=   30  tr_max=2.4615e-03  tr_sum=2.3723e-02  (22.6s)
+    tr_num_rho=   40  tr_max=1.9569e-03  tr_sum=2.2609e-02  (27.6s)
+    tr_num_rho=   55  tr_max=1.5238e-03  tr_sum=2.1493e-02  (33.6s)
+    tr_num_rho=   80  tr_max=2.5776e-03  tr_sum=2.2098e-02  (45.3s) <-- baseline
+    tr_num_rho=  110  tr_max=4.4833e-03  tr_sum=2.4491e-02  (56.5s)
+    tr_num_rho=  140  tr_max=3.4229e-01  tr_sum=3.6868e-01  (68.9s)
+  Sidecar saved → scan_runs/tr_resolution_v14_20260702_1transit_fl_bt_fix/tr_resolution_v14_num_rho.json

@@ -1,0 +1,21 @@
+{
+  "numerical_cases": 16,
+  "scalar_comparisons": 32,
+  "all_match": true,
+  "max_relative_error": 1.842697924988606e-09,
+  "relative_tolerance": 1e-08,
+  "absolute_tolerance": 1e-12,
+  "peak_worker_rss_MiB": 14053.77734375,
+  "backend": "cpu",
+  "rendering_comparison": {
+    "rendered_width_pixels": 1400,
+    "differing_pixels": 0,
+    "max_channel_difference": 0,
+    "mean_channel_difference": 0.0
+  },
+  "calculation_job": "62256480",
+  "pilot_job": "62256200",
+  "job_states": "Both COMPLETED with ExitCode 0:0",
+  "calculation_script_matches_executed_copy": true,
+  "submission_script_matches_executed_copy": true
+}

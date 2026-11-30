@@ -1,0 +1,7 @@
+{
+  "pilot": "62256200",
+  "full_scan": "62256480",
+  "source": "vendor/DESC_TrappedRes_v14",
+  "memory_limit": "24G",
+  "cpus": 8
+}

@@ -1,0 +1,39 @@
+{
+  "repository": "https://github.com/jlabbate15/DESC_TrappedRes",
+  "commit": "4b77719dfa44ef26df29ba80b9c620ecb19faaf4",
+  "interpolation": "two-point linear",
+  "source_export": "git archive; desc package and build/dependency/license metadata",
+  "equilibrium_sha256": "c3a5ecab3e61920b75a98e1411ea2b044ccad69a4bceca12ec33d0aa68374665",
+  "historical_patch": "historical_v14_bt_cutoff.patch",
+  "barely_trapped_cutoff": "delta_chi < 2.5*pi",
+  "cutoff_evidence": "Original v14 resolution-study figure explicitly states removes delta_chi >= 2.5*pi.",
+  "original_figure_sha256": "bea8ed26c4b80cbc9e795bb1017438caafaaf5c2d6200a364d84132c64105782",
+  "interpretation": "4b77719 is the frozen reproduction base; it postdates the July 2 run and is not asserted to be that run's original commit.",
+  "verified_source_changes_relative_to_exported_base": [
+    "desc/compute/_trapped_resonance.py"
+  ],
+  "validated_source_tree_sha256": "37cd1cc52c7640f989f05271804dc2bdc5679f83efc692cf893ff9b9da7704fa",
+  "numerical_reproduction": {
+    "numerical_cases": 16,
+    "scalar_comparisons": 32,
+    "all_match": true,
+    "max_relative_error": 1.842697924988606e-09,
+    "relative_tolerance": 1e-08,
+    "absolute_tolerance": 1e-12,
+    "peak_worker_rss_MiB": 14053.77734375,
+    "backend": "cpu",
+    "rendering_comparison": {
+      "rendered_width_pixels": 1400,
+      "differing_pixels": 0,
+      "max_channel_difference": 0,
+      "mean_channel_difference": 0.0
+    },
+    "calculation_job": "62256480",
+    "pilot_job": "62256200",
+    "job_states": "Both COMPLETED with ExitCode 0:0",
+    "calculation_script_matches_executed_copy": true,
+    "submission_script_matches_executed_copy": true
+  },
+  "reference_results": "reference/tr_resolution_v14_num_rho.json",
+  "fresh_results": "recomputed/tr_resolution_recomputed.json"
+}

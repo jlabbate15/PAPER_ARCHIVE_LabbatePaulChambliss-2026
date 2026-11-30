@@ -1,0 +1,56 @@
+{
+  "num_rho": 10,
+  "mode": "nostab",
+  "stab_sacrifice": false,
+  "settings": {
+    "num_eta": 25,
+    "num_transit": 5,
+    "num_pitch": 80,
+    "num_quad": 24,
+    "knots_per_transit": 50,
+    "p_max": 5,
+    "q_max": 5,
+    "weight_method": "linear",
+    "res_range_min": -3,
+    "res_range_max": 3,
+    "Delta_Omega": 0.25,
+    "M": 1,
+    "N": 0,
+    "KE_frac": 1,
+    "bt_filter_flag": true,
+    "fill_value": 11,
+    "weight": 1.0
+  },
+  "tr_max": 0.011661813982729174,
+  "tr_sum": 0.045645491265592295,
+  "elapsed_seconds": 19.25459738902282,
+  "residuals": [
+    3.090562980110581e-07,
+    1.6891584379959108e-05,
+    7.921793029388618e-05,
+    0.00047952507720856426,
+    0.0015790412069604605,
+    0.004610024415763297,
+    0.006967708368986426,
+    0.010097553337396046,
+    0.011661813982729174,
+    0.010153406305576467
+  ],
+  "equilibrium_sha256": "c3a5ecab3e61920b75a98e1411ea2b044ccad69a4bceca12ec33d0aa68374665",
+  "source_tree_sha256": "37cd1cc52c7640f989f05271804dc2bdc5679f83efc692cf893ff9b9da7704fa",
+  "desc_module": "<bundle>/vendor/DESC_TrappedRes_v14/desc/__init__.py",
+  "desc_version": "0+unknown",
+  "backend": "cpu",
+  "devices": [
+    "TFRT_CPU_0"
+  ],
+  "python": "3.12.12 | packaged by conda-forge | (main, Jan 26 2026, 23:51:32) [GCC 14.3.0]",
+  "packages": {
+    "jax": "0.6.2",
+    "jaxlib": "0.6.2",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "h5py": "3.14.0"
+  },
+  "peak_rss_MiB": 1832.5859375
+}
