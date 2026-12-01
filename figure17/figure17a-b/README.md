@@ -146,8 +146,39 @@ Open `plot_map_and_omega.ipynb`. The second cell sets the input paths
 `poincare_rho_and_omega_eta_Bcrit_5.962.{png,pdf}` and
 `poincare_rho_and_omega_eta_Bcrit_6.469.{png,pdf}`.
 
-The right-panel Ω_η is plotted in DESC's sign convention, which makes it
-positive. FIRM3D's native sign is the opposite.
+The right panel is the DESC Ω_η profile, plotted in DESC's sign convention,
+which makes it positive. FIRM3D's native sign is the opposite. The curve is
+clipped to the ρ range of the Poincaré orbits launched at η = 0.
 
-In 17b, the small island near η ≈ 5.2 and ρ ≈ 0.2 is real: 4 orbits are
-trapped in it.
+### Which orbits the notebook plots
+
+Not every traced orbit is plotted. The notebook applies two filters to the
+left panel and prints how many orbits each one removes.
+
+1. **Thinning.** Only every second radial launch point is kept
+   (`subsample_rho=2`). All 21 η launch points are kept (`subsample_eta=1`).
+2. **Island orbits close to the axis.** An island (librating) orbit is
+   dropped if its smallest ρ is below 0.14 (`island_rho_min=0.14`; set it to
+   `None` to turn this off). An orbit counts as librating if its unwrapped η
+   spans less than 2π.
+
+   Island orbits that come this close to the magnetic axis do not close on
+   themselves. Over the traced length (about 14–20 libration cycles) the
+   loop's extent changes by about 0.05–0.085 in ρ at 5.962 T and about 0.16
+   at 6.469 T, so these orbits smear the island and cross other orbits.
+   Island orbits that stay above ρ = 0.14 change by less than 0.015. Because the drift depends on distance from the axis, it is treated
+   as a numerical error near the axis, not as physics.
+
+Dropped orbits keep their place in the color cycle, so every plotted orbit
+keeps the color it would have without the filter.
+
+| B_crit | Plotted | Thinned out | Island orbits dropped | Indices dropped (into `s_all`/`etas_all`) |
+|---|---|---|---|---|
+| 5.962 T | 707 of 1460 | 729 | 24 | 0, 3, 4, 5, 15, 16, 17, 19, 31, 33, 36, 38, 53, 60, 62, 81, 253, 288, 316, 325, 353, 706, 894, 983 |
+| 6.469 T | 711 of 1429 | 716 | 2 | 0, 2 |
+
+At 5.962 T both islands stay but look smaller: their lowest rings now sit at
+ρ ≈ 0.15 instead of ≈ 0.11. At 6.469 T the small island near η ≈ 5.1 and
+ρ ≈ 0.1–0.36 is removed completely, so 17b shows no island. The data has 4
+orbits in that island; 2 are removed by thinning and the other 2 by the axis
+filter. All 4 come below ρ = 0.14 and drift.
