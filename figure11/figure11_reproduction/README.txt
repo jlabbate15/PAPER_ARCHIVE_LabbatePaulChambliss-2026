@@ -1,5 +1,9 @@
 FIGURE 11: NUMERICAL REPRODUCTION
 
+
+**Update 12/08/2026**: This code computes Δ_res as 2 x (3.11), or twice the reported Δ_res in the published origin paper of Δ_res. 
+
+
 This package contains the original equilibrium, reference values, a frozen DESC
 source tree, explicit settings, a fresh numerical scan, plotting scripts, and
 recorded environment versions. The complete fresh scan passed all 32 scalar
