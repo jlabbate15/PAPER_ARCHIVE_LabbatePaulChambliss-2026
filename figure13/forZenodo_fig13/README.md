@@ -12,6 +12,10 @@ surfaces ρ:
 Integrating either one over λ⁻¹ gives back Γ_c or Δ_res. `docs/proxy_metrics.pdf` gives the
 definitions and the checks.
 
+
+**Update 12/08/2026**: This code computes Δ_res as 2 x (3.11), or twice the reported Δ_res in the published origin paper of Δ_res. 
+
+
 Two equilibria are used:
 
 | Equilibrium | Included? | Used in |
